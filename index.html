@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRAMA &amp; TESORO | Alta Joyería</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Encabezado y navegación por ventanas -->
+  <header class="topbar">
+    <div class="brand-box">
+      <span class="brand-tag">COLECCIÓN OFICIAL</span>
+      <a href="#top" class="brand-title" data-vista="catalogo">TRAMA &amp; TESORO</a>
+      <p class="brand-motto">Tradición que perdura, talento que brilla.</p>
+    </div>
+
+    <nav class="nav-desktop" aria-label="Secciones principales">
+      <button type="button" class="nav-btn active" data-vista="catalogo">Catálogo</button>
+      <button type="button" class="nav-btn" data-vista="favoritos">
+        Favoritos (<span id="contador-favoritos">0</span>)
+      </button>
+      <button type="button" class="nav-btn" data-vista="pedidos">Mis Pedidos</button>
+      <button type="button" class="nav-btn" data-vista="rastreo">Rastreo</button>
+      <button type="button" class="nav-btn" data-vista="cuenta">Mi Cuenta</button>
+    </nav>
+
+    <button type="button" id="btn-abrir-bolsa" class="btn-bolsa">
+      Bolsa (<span id="contador-bolsa">0</span>)
+    </button>
+  </header>
+
+  <main class="container">
+    <!-- Ventana 1: Catálogo -->
+    <section id="vista-catalogo" class="vista activa">
+      <!-- Video promocional arriba del catálogo -->
+      <div class="video-banner panel">
+        <div class="video-marco">
+          <video id="video-promocional" autoplay muted loop playsinline controls>
+            <source src="video-joyeria.mp4" type="video/mp4" />
+            Tu navegador no soporta la reproducción de video HTML5.
+          </video>
+        </div>
+        <div class="video-info">
+          <span class="brand-tag">DESTACADO</span>
+          <h3>Brillo que acompaña cada momento</h3>
+          <p>Descubre nuestras piezas exclusivas para mujer, hombre, niños y unisex.</p>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Catálogo de Joyería</h2>
+        <p>Presiona una imagen para ver su movimiento y abrir su ficha, descripción y reseñas.</p>
+      </div>
+
+      <div class="filtros">
+        <button type="button" class="filtro-btn active" data-categoria="Todas">Todas</button>
+        <button type="button" class="filtro-btn" data-categoria="Mujer">Mujer</button>
+        <button type="button" class="filtro-btn" data-categoria="Hombre">Hombre</button>
+        <button type="button" class="filtro-btn" data-categoria="Niños">Niños</button>
+        <button type="button" class="filtro-btn" data-categoria="Unisex">Unisex</button>
+      </div>
+
+      <div id="grid-catalogo" class="grid-productos"></div>
+    </section>
+
+    <!-- Ventana 2: Favoritos -->
+    <section id="vista-favoritos" class="vista">
+      <div class="section-head">
+        <h2>Mis Favoritos</h2>
+        <p>Tus piezas guardadas para revisar o comprar cuando quieras.</p>
+      </div>
+      <div id="grid-favoritos" class="grid-productos"></div>
+    </section>
+
+    <!-- Ventana 3: Pedidos Pasados -->
+    <section id="vista-pedidos" class="vista">
+      <div class="section-head">
+        <h2>Pedidos Pasados</h2>
+        <p>Historial de compras realizadas y acceso directo al seguimiento de cada envío.</p>
+      </div>
+      <div id="lista-pedidos" class="lista-stack"></div>
+    </section>
+
+    <!-- Ventana 4: Seguimiento de Envío -->
+    <section id="vista-rastreo" class="vista">
+      <div class="section-head">
+        <h2>Seguimiento de Envíos</h2>
+        <p>Consulta el estado de tu pedido con tu código de rastreo (ejemplo: <strong>TT-2026-1048</strong>).</p>
+      </div>
+
+      <form id="form-rastreo" class="panel barra-busqueda">
+        <input
+          type="text"
+          id="codigo-rastreo-input"
+          placeholder="Ingresa tu código de rastreo (ej. TT-2026-1048)"
+          required
+        />
+        <button type="submit" class="btn-oro">Buscar Envío</button>
+      </form>
+
+      <div id="resultado-rastreo" class="panel"></div>
+    </section>
+
+    <!-- Ventana 5: Datos Personales y Correo del Usuario -->
+    <section id="vista-cuenta" class="vista">
+      <div class="section-head">
+        <h2>Mi Cuenta y Datos Personales</h2>
+        <p>Guarda tu correo y datos personales para agilizar tus compras y recibos.</p>
+      </div>
+
+      <form id="form-cuenta" class="panel form-grid">
+        <label>
+          Nombre completo
+          <input type="text" id="cuenta-nombre" placeholder="Ej. Camila Rojas" required />
+        </label>
+        <label>
+          Correo electrónico
+          <input type="email" id="cuenta-correo" placeholder="correo@ejemplo.com" required />
+        </label>
+        <label>
+          Número de celular / teléfono
+          <input type="tel" id="cuenta-telefono" placeholder="+51 999 888 777" required />
+        </label>
+        <label>
+          Documento (DNI / Pasaporte)
+          <input type="text" id="cuenta-documento" placeholder="Ej. 74859612" required />
+        </label>
+        <label class="span-2">
+          Dirección de entrega
+          <input type="text" id="cuenta-direccion" placeholder="Av. / Calle, número, distrito, ciudad" required />
+        </label>
+        <div class="span-2 acciones-fila">
+          <button type="submit" class="btn-oro">Guardar Datos Personales</button>
+          <span id="estado-cuenta" class="mensaje-feedback"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Barra inferior para celulares -->
+  <nav class="nav-movil" aria-label="Navegación en celular">
+    <button type="button" class="nav-btn active" data-vista="catalogo">Joyas</button>
+    <button type="button" class="nav-btn" data-vista="favoritos">Favoritos</button>
+    <button type="button" class="nav-btn" data-vista="pedidos">Pedidos</button>
+    <button type="button" class="nav-btn" data-vista="rastreo">Rastreo</button>
+    <button type="button" class="nav-btn" data-vista="cuenta">Cuenta</button>
+  </nav>
+
+  <!-- Panel lateral de Bolsa de Compras -->
+  <aside id="drawer-bolsa" class="drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h3>Tu Bolsa de Compras</h3>
+      <button type="button" id="btn-cerrar-bolsa" class="btn-icono">✕</button>
+    </div>
+
+    <div id="items-bolsa" class="drawer-body"></div>
+
+    <div class="drawer-footer">
+      <div class="cupon-fila">
+        <input type="text" id="input-cupon" placeholder="Cupón (prueba TESORO15)" />
+        <button type="button" id="btn-aplicar-cupon" class="btn-secundario">Aplicar</button>
+      </div>
+      <p id="mensaje-cupon" class="mensaje-feedback"></p>
+
+      <div class="resumen-montos">
+        <div><span>Subtotal:</span><strong id="bolsa-subtotal">$0.00</strong></div>
+        <div><span>Descuento cupón:</span><strong id="bolsa-descuento">-$0.00</strong></div>
+        <div class="total-fila"><span>Total a pagar:</span><strong id="bolsa-total">$0.00</strong></div>
+      </div>
+
+      <form id="form-checkout" class="checkout-form">
+        <input type="text" id="checkout-nombre" placeholder="Nombre del comprador" required />
+        <input type="email" id="checkout-correo" placeholder="Correo electrónico" required />
+        <input type="tel" id="checkout-telefono" placeholder="Teléfono / WhatsApp" required />
+        <input type="text" id="checkout-direccion" placeholder="Dirección de envío" required />
+        <button type="submit" class="btn-oro completo">Confirmar Pedido</button>
+      </form>
+      <p id="mensaje-checkout" class="mensaje-feedback"></p>
+    </div>
+  </aside>
+
+  <!-- Modal de Detalle de Producto y Reseñas -->
+  <div id="modal-producto" class="modal" aria-hidden="true">
+    <div class="modal-box">
+      <button type="button" id="btn-cerrar-modal" class="btn-icono modal-close">✕</button>
+      <div id="contenido-modal"></div>
+    </div>
+  </div>
+
+  <!-- Pie de página con ubicación y redes sociales -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h3>TRAMA &amp; TESORO</h3>
+        <p>Tradición que perdura, talento que brilla.</p>
+        <p class="mt-sm"><strong>Ubicación principal:</strong> Av. Larco 1050, Miraflores, Lima — Perú.</p>
+        <p><strong>Horario:</strong> Lunes a Sábado de 10:00 a. m. a 8:00 p. m.</p>
+      </div>
+
+      <div>
+        <h4>Redes Sociales Oficiales</h4>
+        <div class="redes-lista">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="red-link">Instagram</a>
+          <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="red-link">TikTok</a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="red-link">Facebook</a>
+          <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" class="red-link">Pinterest</a>
+          <a href="https://wa.me/51999888777" target="_blank" rel="noopener noreferrer" class="red-link">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
